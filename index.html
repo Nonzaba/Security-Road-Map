@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Personalized Cybersecurity Starting Point</title>
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using Inter font, as per guidelines */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for the results */
+        #results {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <main class="max-w-4xl w-full bg-white p-8 rounded-2xl shadow-lg">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-900">Your Cybersecurity Starting Point</h1>
+            <p class="text-lg text-gray-600 mt-2">A custom roadmap for professionals pivoting into cyber.</p>
+        </header>
+
+        <!-- 2. The Questionnaire Form -->
+        <form id="cyberQuizForm" class="space-y-10">
+
+            <!-- Section 1: Tech Comfort Level -->
+            <fieldset class="space-y-4">
+                <legend class="text-xl font-semibold text-gray-800 border-b border-gray-200 pb-2 mb-4">Part 1: Your Current Tech Comfort</legend>
+                <p class="text-gray-600">Which statement best describes you?</p>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400 transition-all">
+                        <input type="radio" name="techLevel" id="tech-beginner" value="beginner" class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500" required>
+                        <span class="ml-3 text-gray-700 font-medium">"I'm a user." (I use software like AutoCAD/Revit, but I call IT when it breaks.)</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400 transition-all">
+                        <input type="radio" name="techLevel" id="tech-power" value="power" class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                        <span class="ml-3 text-gray-700 font-medium">"I'm a power user." (I can troubleshoot my own software, install hardware, and understand my home network.)</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400 transition-all">
+                        <input type="radio" name="techLevel" id="tech-pro" value="pro" class="h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                        <span class="ml-3 text-gray-700 font-medium">"I'm a hobbyist/pro." (I've built my own PCs, set up servers, or written scripts before.)</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Section 2: Your 'Architect's Advantage' -->
+            <fieldset class="space-y-4">
+                <legend class="text-xl font-semibold text-gray-800 border-b border-gray-200 pb-2 mb-4">Part 2: Your 'Architect's Advantage'</legend>
+                <p class="text-gray-600">As a building architect, which part of your job do you enjoy most? (This maps to a cyber specialty)</p>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-blue-50 has-[:checked]:border-blue-400 transition-all">
+                        <input type="radio" name="advantage" id="adv-compliance" value="compliance" class="h-5 w-5 text-blue-600 border-gray-300 focus:ring-blue-500" required>
+                        <span class="ml-3 text-gray-700 font-medium">Rules & Compliance (e.g., following building codes, safety regulations, accessibility laws)</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-blue-50 has-[:checked]:border-blue-400 transition-all">
+                        <input type="radio" name="advantage" id="adv-design" value="design" class="h-5 w-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span class="ml-3 text-gray-700 font-medium">Systems Design (e.g., designing electrical, HVAC, and data layouts to work as a whole)</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-blue-50 has-[:checked]:border-blue-400 transition-all">
+                        <input type="radio" name="advantage" id="adv-physical" value="physical" class="h-5 w-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span class="ml-3 text-gray-700 font-medium">Physical Security & Operations (e.g., access control, locks, secure zones, smart buildings/IoT)</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Section 3: Your Cybersecurity Interest -->
+            <fieldset class="space-y-4">
+                <legend class="text-xl font-semibold text-gray-800 border-b border-gray-200 pb-2 mb-4">Part 3: What's the "Why"?</legend>
+                <p class="text-gray-600">What sounds most exciting to you?</p>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-green-50 has-[:checked]:border-green-400 transition-all">
+                        <input type="radio" name="interest" id="interest-build" value="build" class="h-5 w-5 text-green-600 border-gray-300 focus:ring-green-500" required>
+                        <span class="ml-3 text-gray-700 font-medium">Protecting & Defending (Blue Team)</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-green-50 has-[:checked]:border-green-400 transition-all">
+                        <input type="radio" name="interest" id="interest-break" value="break" class="h-5 w-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <span class="ml-3 text-gray-700 font-medium">Finding Vulnerabilities (Red Team / Hacking)</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center p-4 border rounded-lg has-[:checked]:bg-green-50 has-[:checked]:border-green-400 transition-all">
+                        <input type="radio" name="interest" id="interest-strategy" value="strategy" class="h-5 w-5 text-green-600 border-gray-300 focus:ring-green-500">
+                        <span class="ml-3 text-gray-700 font-medium">The Big Picture: Strategy, Policy, & Risk</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all shadow-md hover:shadow-lg">
+                    Generate My Roadmap
+                </button>
+            </div>
+        </form>
+
+        <!-- 3. The Results Area -->
+        <div id="results" class="mt-12 border-t-2 border-indigo-200 pt-8 opacity-0">
+            <!-- JavaScript will populate this section -->
+        </div>
+
+    </main>
+
+    <!-- 4. The JavaScript Logic -->
+    <script>
+        // --- Database of Learning Resources ---
+        const resources = {
+            // Foundational
+            "a_plus": {
+                name: "CompTIA A+ (The 'What is a computer?' Cert)",
+                desc: "This is the absolute baseline. It teaches you hardware, OS basics, and troubleshooting. Based on your 'power user' answer, you might be able to skip this or just review the parts you don't know.",
+                free: "Professor Messer's A+ Course (YouTube)",
+                paid: "CompTIA A+ Exam Voucher"
+            },
+            "net_plus": {
+                name: "CompTIA Network+ (The 'How do computers talk?' Cert)",
+                desc: "This is the true starting point for any serious security role. It teaches you networking, which is the foundation for almost everything in cyber.",
+                free: "Professor Messer's Network+ Course (YouTube)",
+                paid: "CompTIA Network+ Exam Voucher"
+            },
+            "sec_plus": {
+                name: "CompTIA Security+ (The 'How do we protect them?' Cert)",
+                desc: "The universal cyber vocabulary test. This is the first *pure* security certification and is a mandatory starting point for most paths.",
+                free: "Professor Messer's Security+ Course (YouTube)",
+                paid: "CompTIA Security+ Exam Voucher"
+            },
+
+            // Specialized Pivots
+            "grc": {
+                name: "Governance, Risk, & Compliance (GRC) - YOUR NATURAL PIVOT",
+                desc: "This is the most direct translation of your skills. You already live in a world of codes and compliance. This specialty is about managing security *risk* and ensuring compliance with data laws (like PCI, HIPAA, GDPR) instead of building codes.",
+                free: "ISACA 'Introduction to GRC' articles, NIST Cybersecurity Framework (NIST CSF) website",
+                paid: "ISACA's CISA or CRISC certifications, (ISC)² CISSP (The ultimate goal)"
+            },
+            "security_architecture": {
+                name: "Security Architecture",
+                desc: "This leverages your system design skills. Instead of designing a building's systems, you'll be designing secure IT systems (networks, cloud infrastructure, applications).",
+                free: "NIST Frameworks (CSF, 800-53), CISSP study guides (as reading)",
+                paid: "(ISC)² CISSP or a cloud vendor cert (e.g., AWS Certified Security)"
+            },
+            "physical_ics": {
+                name: "Physical Security & ICS / Smart Building Security",
+                desc: "This is a fascinating and high-demand niche. You already understand physical access. This path extends that into securing the *digital* side of buildings: smart-locks, HVAC systems, elevators, and cameras (Operational Technology / IoT).",
+                free: "CISA 'Securing ICS' publications, searching 'Smart Building Security' articles",
+                paid: "Specialized training on ICS/OT security"
+            },
+            "pentesting": {
+                name: "Offensive Security (Pentesting)",
+                desc: "The 'hacker' path. You learn to think like an attacker to find vulnerabilities. This is very technical and hands-on, but your systematic, analytical mind is a huge asset.",
+                free: "TryHackMe (some free rooms), PortSwigger Web Security Academy, OverTheWire Wargames",
+                paid: "OffSec's OSCP Certification, TryHackMe/Hack The Box Premium"
+            }
+        };
+
+        // --- The Quiz Logic ---
+        const quizForm = document.getElementById('cyberQuizForm');
+        const resultsDiv = document.getElementById('results');
+
+        quizForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const formData = new FormData(quizForm);
+            const techLevel = formData.get('techLevel');
+            const advantage = formData.get('advantage');
+            const interest = formData.get('interest');
+            
+            let pathsToShow = [];
+            let foundation = [];
+            let specialization = [];
+
+            // --- Logic Engine ---
+            
+            // 1. Determine Foundation
+            if (techLevel === 'beginner') {
+                foundation.push(resources.a_plus);
+                foundation.push(resources.net_plus);
+                foundation.push(resources.sec_plus);
+            } else if (techLevel === 'power') {
+                foundation.push(resources.net_plus);
+                foundation.push(resources.sec_plus);
+            } else { // 'pro'
+                foundation.push(resources.sec_plus); // Assume they can learn Net+ concepts on the fly
+            }
+
+            // 2. Determine Specialization based on 'Advantage'
+            if (advantage === 'compliance') {
+                specialization.push(resources.grc);
+            } else if (advantage === 'design') {
+                specialization.push(resources.security_architecture);
+            } else if (advantage === 'physical') {
+                specialization.push(resources.physical_ics);
+            }
+
+            // 3. Add paths based on 'Interest'
+            if (interest === 'break' && !specialization.includes(resources.pentesting)) {
+                specialization.push(resources.pentesting);
+            }
+            if (interest === 'strategy' && !specialization.includes(resources.grc)) {
+                specialization.push(resources.grc); // GRC is the core of strategy
+            }
+            if (interest === 'build' && !specialization.includes(resources.security_architecture)) {
+                specialization.push(resources.security_architecture); // Arch is core to 'building'
+            }
+
+
+            // --- Generate HTML ---
+            let resultsHTML = `
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">Your Custom Roadmap</h2>
+                <p class="text-lg text-gray-600 mb-8 text-center">As a building architect, you have a massive advantage in understanding compliance and complex systems. Here is a path that leverages those skills.</p>
+                
+                <div class="space-y-6">
+                    <!-- Foundational Path -->
+                    <h3 class="text-xl font-semibold text-indigo-700">Phase 1: Your Foundation</h3>
+                    <p class="text-gray-600">This is your starting point to learn the core lingo. Based on your tech comfort, you should tackle these in order:</p>
+                    ${foundation.map(buildPathCard).join('')}
+            `;
+
+            // Remove duplicates
+            const uniqueSpecializations = [...new Set(specialization)];
+
+            if (uniqueSpecializations.length > 0) {
+                resultsHTML += `
+                    <h3 class="text-xl font-semibold text-indigo-700 mt-10">Phase 2: Your 'Architect's Pivot'</h3>
+                    <p class="text-gray-600">Once you're comfortable with the foundation, leverage your professional skills to move directly into these high-level areas. Your top pivot is likely the first one listed:</p>
+                    ${uniqueSpecializations.map(buildPathCard).join('')}
+                `;
+            }
+            
+            resultsHTML += `</div>`;
+            
+            resultsDiv.innerHTML = resultsHTML;
+            resultsDiv.style.opacity = 1;
+
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function buildPathCard(path) {
+            let bgColor = "bg-gray-50";
+            if (path.name.includes("YOUR NATURAL PIVOT")) {
+                bgColor = "bg-green-50";
+            } else if (path.name.includes("Foundation")) {
+                bgColor = "bg-indigo-50";
+            }
+
+            return `
+                <div class="${bgColor} border border-gray-200 p-6 rounded-lg shadow-sm">
+                    <h4 class="text-xl font-semibold text-gray-800">${path.name}</h4>
+                    <p class="text-gray-600 mt-2">${path.desc}</p>
+                    <div class="mt-4 border-t border-gray-200 pt-4">
+                        <h5 class="font-semibold text-gray-700">Recommended Resources:</h5>
+                        <ul class="list-disc list-outside ml-5 mt-2 space-y-1">
+                            <li class="text-gray-600"><span class="font-medium">[Free]:</span> ${path.free}</li>
+                            <li class="text-gray-600"><span class="font-medium">[Paid]:</span> ${path.paid}</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+    </script>
+</body>
+</html>
+
+
